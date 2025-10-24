@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    container_name: api-eventos-app
+    ports:
+      - "8080:8080"
+    environment:
+      # Mapeamos las variables de tu .env a las que tu aplicación espera.
+      # ¡Estos nombres (SPRING_DATASOURCE_URL, JWT_SECRET) deben coincidir con los de tus application-*.properties!
+      SPRING_DATASOURCE_URL: ${NEON_DB_URL}
+      SPRING_DATASOURCE_USERNAME: ${NEON_DB_USER}
+      SPRING_DATASOURCE_PASSWORD: ${NEON_DB_PASSWORD}
+
+      JWT_SECRET: ${JWT_SECRET}
+      JWT_EXPIRATION: ${JWT_EXPIRATION}
+
+      # Hibernate DDL auto y show-sql, aunque estén en properties,
+      # a veces es útil ponerlos aquí para asegurarse en Docker o sobrescribir.
+      # Sin embargo, si están en application-*.properties y el perfil correcto se activa, no es estrictamente necesario aquí.
+      # Lo ideal es que el PROFILE se active aquí o con el comando de inicio.
+      SPRING_PROFILES_ACTIVE: dev # Aseguramos que el perfil 'dev' se use en el contenedor local
